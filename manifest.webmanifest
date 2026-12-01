@@ -1,6 +1,6 @@
 {
-  "name": "HappyHearts Lab – Staff",
-  "short_name": "HappyHearts",
+  "name": "Happyhearts Lab",
+  "short_name": "Happyhearts Lab",
   "start_url": "staff.html",
   "scope": "./",
   "display": "standalone",
