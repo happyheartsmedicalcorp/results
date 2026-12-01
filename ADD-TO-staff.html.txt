@@ -1,0 +1,24 @@
+Paste these lines inside <head> of staff.html:
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#d0302a">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+Paste this just before </body>:
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+
+Upload to the repo's results/ folder so it looks like this:
+
+  results/
+    staff.html              (edited)
+    manifest.webmanifest
+    sw.js
+    icons/icon-192.png
+    icons/icon-512.png
+    icons/icon-maskable-512.png
