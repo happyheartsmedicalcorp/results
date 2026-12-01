@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#d0302a">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -9,5 +13,9 @@
 </head>
 <body>
 <iframe src="https://script.google.com/macros/s/AKfycbxl3kVjiC_9o-8O4GgOCTxQtXfECCgT3AS_-l_0TRlTaZtm4rSbFRnQKB_3RKY-19cy/exec" allow="clipboard-write" referrerpolicy="no-referrer"></iframe>
-</body>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+</script></body>
 </html>
