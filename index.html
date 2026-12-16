@@ -24,7 +24,8 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-s
 .v-btn{display:block;width:100%;border:0;background:var(--orange);color:#fff;font-size:17px;font-weight:700;padding:14px;border-radius:10px;cursor:pointer}
 .v-btn:disabled{opacity:.6}.v-btn.sec{background:var(--navy)}.v-btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy);margin-top:10px}
 .v-pt{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}.v-pt b{color:var(--muted);font-weight:600}
-.v-tabs{display:flex;gap:8px;overflow-x:auto;margin:4px 0 12px}
+.v-tabs{display:flex;gap:8px;overflow-x:auto;margin:4px 0 12px;padding:2px 2px 4px;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+.v-tabs::-webkit-scrollbar{display:none;height:0}
 .v-tabs button{flex:none;border:1.5px solid var(--navy);background:#fff;color:var(--navy);padding:9px 16px;border-radius:22px;font-weight:700;font-size:15px}
 .v-tabs button.on{background:var(--navy);color:#fff}
 .v-sec{font-size:13px;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:.6px;margin:16px 0 4px}
@@ -120,7 +121,7 @@ table.cum .u{color:var(--muted);font-size:12px}table.cum .H{color:var(--red);fon
   }
 
   function top() { var c = PUB.clinic || {}; return '<div class="v-top">' + (PUB.logo ? '<img src="' + PUB.logo + '" alt="' + esc(c.name || 'HappyHearts') + '">' : '<div class="lname">' + esc(c.name || 'HappyHearts') + '</div><div class="lsub">' + esc(c.sub || '') + '</div>') + '</div>'; }
-  function foot() { var c = PUB.clinic || {}; return c.name ? '<div class="v-foot">' + esc(c.name) + ' ' + esc(c.sub) + '<br>' + esc(c.addr) + ' · ' + esc(c.phone) + '<br><span style="opacity:.5">page v10</span></div>' : ''; }
+  function foot() { var c = PUB.clinic || {}; return c.name ? '<div class="v-foot">' + esc(c.name) + ' ' + esc(c.sub) + '<br>' + esc(c.addr) + ' · ' + esc(c.phone) + '<br><span style="opacity:.5">page v11</span></div>' : ''; }
   function msg(title, text) { app.innerHTML = top() + '<div class="v-wrap"><div class="v-card"><h1>' + title + '</h1><p>' + text + '</p></div></div>' + foot(); }
 
   var p2 = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -249,6 +250,7 @@ table.cum .u{color:var(--muted);font-size:12px}table.cum .H{color:var(--red);fon
       '<div class="v-card">' + (data.hasPdf ? '<button class="v-btn sec" id="pdf">Download official PDF</button>' : '') + '<button class="v-btn ghost" id="close">Close</button></div>' +
       '<div class="v-note" style="padding:0 4px 8px">Note: HIGH or LOW does not always mean illness. Please show your results to your doctor for proper interpretation.</div></div>' + foot();
     $$('[data-tk]').forEach(function (b) { b.onclick = function () { show(b.dataset.tk); }; });
+    var on = $('.v-tabs button.on'), tb = $('.v-tabs'); if (on && tb) tb.scrollLeft = Math.max(0, on.offsetLeft - tb.offsetLeft - 16);
     $('#close').onclick = function () { data = null; lock(); };
     afterShow(cur);
     if ($('#pdf')) $('#pdf').onclick = function () {
