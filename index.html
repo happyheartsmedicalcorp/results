@@ -122,7 +122,7 @@ table.cum .u{color:var(--muted);font-size:12px}table.cum .H{color:var(--red);fon
   }
 
   function top() { var c = PUB.clinic || {}; return '<div class="v-top">' + (PUB.logo ? '<img src="' + PUB.logo + '" alt="' + esc(c.name || 'HappyHearts') + '">' : '<div class="lname">' + esc(c.name || 'HappyHearts') + '</div><div class="lsub">' + esc(c.sub || '') + '</div>') + '</div>'; }
-  function foot() { var c = PUB.clinic || {}; return c.name ? '<div class="v-foot">' + esc(c.name) + ' ' + esc(c.sub) + '<br>' + esc(c.addr) + ' · ' + esc(c.phone) + '<br><span style="opacity:.5">page v13</span></div>' : ''; }
+  function foot() { var c = PUB.clinic || {}; return c.name ? '<div class="v-foot">' + esc(c.name) + ' ' + esc(c.sub) + '<br>' + esc(c.addr) + ' · ' + esc(c.phone) + '<br><span style="opacity:.5">page v14</span></div>' : ''; }
   function msg(title, text) { app.innerHTML = top() + '<div class="v-wrap"><div class="v-card"><h1>' + title + '</h1><p>' + text + '</p></div></div>' + foot(); }
 
   var p2 = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -155,7 +155,7 @@ table.cum .u{color:var(--muted);font-size:12px}table.cum .H{color:var(--red);fon
     if (!PUB.wm) return Promise.resolve(b64);
     var raw = function (b) { var x = atob(b), a = new Uint8Array(x.length); for (var i = 0; i < x.length; i++) a[i] = x.charCodeAt(i); return a; };
     return new Promise(function (res, rej) { if (window.PDFLib) return res(window.PDFLib); var s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'; s.onload = function () { res(window.PDFLib); }; s.onerror = rej; document.head.appendChild(s); })
-      .then(function (L) { return L.PDFDocument.load(raw(b64)).then(function (doc) { return doc.embedPng(raw(PUB.wm.split(',')[1])).then(function (wm) { doc.getPages().forEach(function (pg) { var sz = pg.getSize(), w = 150, h = w * wm.height / wm.width, row = 0; for (var y = -40; y < sz.height + 60; y += 150, row++) for (var x = (row % 2 ? -40 : 60); x < sz.width + 40; x += 240) pg.drawImage(wm, { x: x, y: y, width: w, height: h, rotate: L.degrees(28), opacity: 0.07 }); }); return doc.save(); }); }); })
+      .then(function (L) { return L.PDFDocument.load(raw(b64)).then(function (doc) { return doc.embedPng(raw(PUB.wm.split(',')[1])).then(function (wm) { doc.getPages().forEach(function (pg) { var sz = pg.getSize(), w = 150, h = w * wm.height / wm.width, row = 0; for (var y = -40; y < sz.height + 60; y += 150, row++) for (var x = (row % 2 ? -40 : 60); x < sz.width + 40; x += 240) pg.drawImage(wm, { x: x, y: y, width: w, height: h, rotate: L.degrees(28), opacity: 0.14 }); }); return doc.save(); }); }); })
       .then(function (u8) { var s = '', ch = 0x8000; for (var i = 0; i < u8.length; i += ch) s += String.fromCharCode.apply(null, u8.subarray(i, i + ch)); return btoa(s); })
       .catch(function () { return b64; });
   }
